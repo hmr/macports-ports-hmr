@@ -1,0 +1,13 @@
+Backport the AVX changes from https://github.com/pytorch/pytorch/commit/710f0dbdef3eed3ae0d3687788af672fd69fe44f
+--- cmake/Codegen.cmake
++++ cmake/Codegen.cmake
+@@ -375,3 +375,3 @@
+   if(CXX_AVX512_FOUND)
+-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DHAVE_AVX512_CPU_DEFINITION")
++    add_compile_definitions("HAVE_AVX512_CPU_DEFINITION")
+     # HIP code also needs CPU feature defines for DispatchStub ABI compatibility
+@@ -389,3 +389,3 @@
+   if(CXX_AVX2_FOUND)
+-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DHAVE_AVX2_CPU_DEFINITION")
++    add_compile_definitions("HAVE_AVX2_CPU_DEFINITION")
+     if(USE_ROCM)

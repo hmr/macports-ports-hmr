@@ -124,6 +124,11 @@ if {${name} ne ${subport}} {
     # remove unnecessary dependencies and version pinning
     patchfiles-append       patch-pyproject_toml.diff
 
+    # Keep the DispatchStub ABI consistent between C++ and Objective-C++.
+    if {${configure.build_arch} eq "x86_64" && [variant_isset mps]} {
+        patchfiles-append   patch-cmake-Codegen.cmake.diff
+    }
+
     # Patch to fix init issue with google-glog 0.5.0, caused by breaking API change.
     # Refer to patch comments for detailed background.
     # Upstream PyTorch issue: https://github.com/pytorch/pytorch/issues/58054
