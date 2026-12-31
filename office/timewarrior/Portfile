@@ -37,6 +37,9 @@ patchfiles-append       patch-fix-cxx.diff \
 # Required by the build:
 compiler.cxx_standard   2017
 
+# Use the shipped man pages, including the day, week and month aliases.
+configure.args-append   -DASCIIDOCTOR_EXECUTABLE:FILEPATH=OFF
+
 post-destroot {
     # Install bash completions
     set bash_comp_path ${prefix}/share/bash-completion/completions
