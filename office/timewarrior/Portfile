@@ -6,7 +6,7 @@ PortGroup           cmake   1.1
 
 github.setup        GothenburgBitFactory timewarrior 1.10.0 v
 github.tarball_from releases
-revision            0
+revision            1
 
 homepage            https://timewarrior.net
 
@@ -30,7 +30,9 @@ checksums           rmd160  972ee1e116f2e57d94adbc71d8717036d1fe3006\
                     size    338288
 
 # Hardcoding C++ runtime is either redundant or breaking.
-patchfiles-append       patch-fix-cxx.diff
+# Keep private libshared headers (including Datetime.h) and the archive out of the prefix.
+patchfiles-append       patch-fix-cxx.diff \
+                        patch-fix-libshared-not-install.diff
 
 # Required by the build:
 compiler.cxx_standard   2017

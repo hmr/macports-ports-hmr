@@ -1,0 +1,11 @@
+--- src/CMakeLists.txt
++++ src/CMakeLists.txt
+@@ -44,7 +44,7 @@
+                 util.cpp
+                 validate.cpp)
+
+-add_subdirectory(${CMAKE_SOURCE_DIR}/src/libshared)
++add_subdirectory(${CMAKE_SOURCE_DIR}/src/libshared EXCLUDE_FROM_ALL)
+ add_library (timew  STATIC ${timew_SRCS})
+ add_executable (timew_executable timew.cpp)
+ target_link_libraries (timew_executable timew commands timew shared ${TIMEW_LIBRARIES})
