@@ -1,0 +1,18 @@
+--- setup.py.orig
++++ setup.py
+@@ -10,2 +10,3 @@
+ import warnings
++from importlib.metadata import distribution, PackageNotFoundError
+ from pathlib import Path
+@@ -13,3 +14,3 @@
+ import torch
+-from pkg_resources import DistributionNotFound, get_distribution, parse_version
++from packaging.version import parse as parse_version
+ from setuptools import find_packages, setup
+@@ -94,4 +95,4 @@
+         try:
+-            return get_distribution(pkgname)
+-        except DistributionNotFound:
++            return distribution(pkgname)
++        except PackageNotFoundError:
+             return None

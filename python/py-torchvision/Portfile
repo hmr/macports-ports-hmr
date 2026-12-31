@@ -33,8 +33,12 @@ platforms           {darwin >= 19}
 patchfiles-append   patch-pyproject_toml.diff \
                     patch-setup_py-c-flags.diff
 
+# Backport https://github.com/pytorch/vision/pull/9386 for setuptools >= 82.
+patchfiles-append   patch-setup-pkg-resources.diff
+
 if {${name} ne ${subport}} {
     depends_build-append \
+                    port:py${python.version}-packaging \
                     port:py${python.version}-pybind11
     depends_lib-append \
                     port:py${python.version}-numpy \
